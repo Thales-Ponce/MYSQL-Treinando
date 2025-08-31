@@ -1,0 +1,43 @@
+Estou desenvolvendo um projeto simples de Sistema de Cadastro de Pessoas em MySQL.
+
+CREATE DATABASE cadastro;
+
+USE cadastro;
+
+CREATE TABLE pessoas (
+    id INT NOT NULL AUTO_INCREMENT,
+    nome VARCHAR(50) NOT NULL,
+    nascimento DATE,
+    sexo ENUM('M','F'),
+    peso DECIMAL(5,2),
+    altura DECIMAL(3,2),
+    nacionalidade VARCHAR(30) DEFAULT 'Brasil',
+    PRIMARY KEY (id)
+);
+
+Inserir registros: 
+
+INSERT INTO pessoas (nome, nascimento, sexo, peso, altura, nacionalidade)
+VALUES ('Maria Silva', '1990-05-12', 'F', 62.5, 1.65, 'Brasil');
+----------------------------------------------------------------------
+Consultar dados: 
+
+SELECT nome, nascimento 
+FROM pessoas 
+WHERE sexo = 'F';
+----------------------------------------------------------------------
+Atualizar registros:
+
+UPDATE pessoas 
+SET peso = 63.0 
+WHERE nome = 'Maria Silva';
+----------------------------------------------------------------------
+Excluir registros:
+
+DELETE FROM pessoas 
+WHERE id = 1;
+----------------------------------------------------------------------
+
+
+
+
